@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskBoard · CloudSentinel three-tier demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">✓</span>
+      <div>
+        <h1>TaskBoard</h1>
+        <p class="sub">Three-tier demo app deployed by CloudSentinel</p>
+      </div>
+    </div>
+    <button id="refresh" class="ghost" type="button">Refresh</button>
+  </header>
+
+  <main class="layout">
+    <section class="card tiers" aria-label="Tier status">
+      <h2>Architecture</h2>
+      <ol class="tier-list">
+        <li class="tier">
+          <span class="dot" id="dot-frontend"></span>
+          <div>
+            <strong>Frontend</strong>
+            <span class="muted">nginx · static UI</span>
+          </div>
+          <span class="state" id="state-frontend">checking…</span>
+        </li>
+        <li class="tier">
+          <span class="dot" id="dot-api"></span>
+          <div>
+            <strong>API</strong>
+            <span class="muted">Node.js · Express</span>
+          </div>
+          <span class="state" id="state-api">checking…</span>
+        </li>
+        <li class="tier">
+          <span class="dot" id="dot-db"></span>
+          <div>
+            <strong>Database</strong>
+            <span class="muted">PostgreSQL</span>
+          </div>
+          <span class="state" id="state-db">checking…</span>
+        </li>
+      </ol>
+    </section>
+
+    <section class="card tasks" aria-label="Tasks">
+      <div class="tasks-head">
+        <h2>Tasks</h2>
+        <span class="counter" id="counter">0 open</span>
+      </div>
+
+      <form id="task-form" class="task-form" autocomplete="off">
+        <label for="title" class="visually-hidden">New task</label>
+        <input id="title" name="title" type="text" maxlength="120" placeholder="Add a task, e.g. Review IaC findings" required>
+        <button type="submit">Add</button>
+      </form>
+
+      <p id="message" class="message" role="status"></p>
+
+      <ul id="task-list" class="task-list"></ul>
+      <p id="empty" class="empty">No tasks yet. Add the first one above.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Frontend → API → Database</span>
+    <span id="clock" class="muted"></span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

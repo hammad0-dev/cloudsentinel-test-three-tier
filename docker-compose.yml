@@ -1,0 +1,35 @@
+# Local run of all three tiers: docker compose up --build, then open http://localhost:8080
+# The password below is a local-only placeholder; real deployments inject DB settings as secrets.
+services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:8080"
+    environment:
+      BACKEND_HOST: backend
+      BACKEND_PORT: "3000"
+    depends_on:
+      - backend
+
+  backend:
+    build: ./backend
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_USER: taskboard
+      DB_PASSWORD: ${DB_PASSWORD:-change-me-locally}
+      DB_NAME: taskboard
+    depends_on:
+      - db
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: taskboard
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-change-me-locally}
+      POSTGRES_DB: taskboard
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+volumes:
+  db-data:
