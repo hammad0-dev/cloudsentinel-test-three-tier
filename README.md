@@ -12,7 +12,7 @@ A small task board used to test CloudSentinel's three-tier detection and deploym
 - The API reads `DATABASE_URL`, or `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`. Without a database it stays healthy and reports `not configured`.
 - All SQL is fixed; user input is passed only as bound parameters. The UI builds the DOM with `textContent`, never `innerHTML`.
 - Both images run as non-root users.
-
+hj
 ## Run locally
 
 ```
